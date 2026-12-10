@@ -3,21 +3,31 @@ using UnityEngine.AI; // Importante para usar o NavMeshAgent
 
 public class GhostAI : MonoBehaviour
 {
-    public Transform player; // Aqui vais arrastar o teu jogador
+    public Transform player;
     private NavMeshAgent agent;
+
+    public Transform[] waypoints;
+    private int currentPoint = 0;
 
     void Start()
     {
-        // Procura o componente NavMeshAgent que já tens no fantasma
         agent = GetComponent<NavMeshAgent>();
     }
-
     void Update()
     {
-        // Se o player existir no jogo, o fantasma vai atrás dele
-        if (player != null)
+        float distance = Vector3.Distance(player.position, transform.position);
+        if (distance < 10f) // Chase range
         {
             agent.SetDestination(player.position);
         }
     }
+    void Patrol()
+    {
+    if (!agent.pathPending && agent.remainingDistance < 0.5f)
+    {
+        currentPoint = (currentPoint + 1) % waypoints.Length;
+        agent.SetDestination(waypoints[currentPoint].position);
+    }
+}
+
 }
