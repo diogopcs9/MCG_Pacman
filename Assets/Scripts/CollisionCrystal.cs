@@ -3,11 +3,11 @@ using UnityEngine;
 public class CollisionCrystal : MonoBehaviour
 {
     [SerializeField] ScoreManager score;
+    [SerializeField] AudioClip pickupSound;
 
     void Update()
     {
         // Roda o objeto no eixo Y
-        // 90 * Time.deltaTime = 90 graus por segundo
         transform.Rotate(0f, 90f * Time.deltaTime, 0f);
     }
 
@@ -16,13 +16,23 @@ public class CollisionCrystal : MonoBehaviour
         // Verifica se quem encostou foi o Player
         if (other.CompareTag("Player"))
         {
-            // Chama o gerenciador para adicionar os pontos
+            // Reproduz o som de apanhar o cristal
+            if (pickupSound != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    pickupSound,
+                    transform.position,
+                    0.3f
+                );
+            }
+
+            // Atualiza a pontuação
             if (score != null)
             {
                 score.UpdateScoreText();
             }
 
-            // Destrói o objeto (ou desativa, se quiser que ele reapareça depois)
+            // Destrói o cristal
             Destroy(gameObject);
         }
     }
