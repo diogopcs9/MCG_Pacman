@@ -23938,6 +23938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostAI
   player: {fileID: 1149905197}
+  waypoints: []
 --- !u!1 &992877112 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8944818978998613366, guid: 724d237596c0e5f4e96db63a4516d303, type: 3}
@@ -26679,6 +26680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostAI
   player: {fileID: 1149905197}
+  waypoints: []
 --- !u!1 &1083699279 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8944818978998613366, guid: 724d237596c0e5f4e96db63a4516d303, type: 3}
@@ -47511,7 +47513,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4000010213081396, guid: 47228d4b7bdfaa94fbf70257eaa459a1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.425471
+      value: -9.12
       objectReference: {fileID: 0}
     - target: {fileID: 4000010213081396, guid: 47228d4b7bdfaa94fbf70257eaa459a1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -47641,6 +47643,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostAI
   player: {fileID: 1149905197}
+  waypoints: []
 --- !u!1001 &1915657859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53715,6 +53718,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostAI
   player: {fileID: 1149905197}
+  waypoints: []
 --- !u!1001 &2093028296
 PrefabInstance:
   m_ObjectHideFlags: 0
