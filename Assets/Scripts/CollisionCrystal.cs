@@ -2,7 +2,15 @@ using UnityEngine;
 
 public class CollisionCrystal : MonoBehaviour
 {
-    [SerializeField] ScoreManager score; 
+    [SerializeField] ScoreManager score;
+
+    void Update()
+    {
+        // Roda o objeto no eixo Y
+        // 90 * Time.deltaTime = 90 graus por segundo
+        transform.Rotate(0f, 90f * Time.deltaTime, 0f);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         // Verifica se quem encostou foi o Player
