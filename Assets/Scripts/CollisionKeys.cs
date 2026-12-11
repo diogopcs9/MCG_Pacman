@@ -3,11 +3,11 @@ using UnityEngine;
 public class CollisionKeys : MonoBehaviour
 {
     [SerializeField] KeysManager keys;
+    [SerializeField] AudioClip pickupSound;
 
     void Update()
     {
-        // Roda o objeto no eixo Y
-        // 90 * Time.deltaTime = 90 graus por segundo
+        // Roda o objeto no eixo Z
         transform.Rotate(0f, 0f, 90f * Time.deltaTime);
     }
 
@@ -16,13 +16,23 @@ public class CollisionKeys : MonoBehaviour
         // Verifica se quem encostou foi o Player
         if (other.CompareTag("Player"))
         {
-            // Chama o gerenciador para adicionar os pontos
+            // Reproduz o som de apanhar a chave
+            if (pickupSound != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    pickupSound,
+                    transform.position,
+                    0.2f
+                );
+            }
+
+            // Atualiza o contador de chaves
             if (keys != null)
             {
                 keys.UpdateKeysText();
             }
 
-            // Destrói o objeto (ou desativa, se quiser que ele reapareça depois)
+            // Destrói a chave
             Destroy(gameObject);
         }
     }

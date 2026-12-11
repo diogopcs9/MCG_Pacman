@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Prefabs/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Prefabs/Scenes/MainMenu.unity
+    guid: da4523b28a56bed4aa0239e181f29f32
+  - enabled: 1
+    path: Assets/Prefabs/Scenes/MAPA-2.unity
+    guid: c9cec0e29ab2c6c43afcf55d8e290a1f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

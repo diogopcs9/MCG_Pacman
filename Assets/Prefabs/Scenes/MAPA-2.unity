@@ -14470,6 +14470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionKeys
   keys: {fileID: 382865713}
+  pickupSound: {fileID: 8300000, guid: 74266878924db1446a1fc1c39a21b902, type: 3}
 --- !u!65 &545350371
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27301,6 +27302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionKeys
   keys: {fileID: 382865713}
+  pickupSound: {fileID: 8300000, guid: 74266878924db1446a1fc1c39a21b902, type: 3}
 --- !u!65 &870838263
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -41516,6 +41518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionKeys
   keys: {fileID: 382865713}
+  pickupSound: {fileID: 8300000, guid: 74266878924db1446a1fc1c39a21b902, type: 3}
 --- !u!65 &1295922572
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -49793,6 +49796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionKeys
   keys: {fileID: 382865713}
+  pickupSound: {fileID: 8300000, guid: 74266878924db1446a1fc1c39a21b902, type: 3}
 --- !u!65 &1574574337
 BoxCollider:
   m_ObjectHideFlags: 0
