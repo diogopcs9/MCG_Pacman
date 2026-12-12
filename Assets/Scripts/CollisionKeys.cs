@@ -7,7 +7,7 @@ public class CollisionKeys : MonoBehaviour
 
     void Update()
     {
-        // Roda o objeto no eixo Z
+        // Roda o objeto no eixo Z (o Y não faz da forma correta)
         transform.Rotate(0f, 0f, 90f * Time.deltaTime);
     }
 

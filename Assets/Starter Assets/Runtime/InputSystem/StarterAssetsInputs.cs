@@ -45,8 +45,17 @@ namespace StarterAssets
 		{
 			SprintInput(value.isPressed);
 		}
+        
+        private void Update()
+        {
+            // --- ADDED: TAB Toggle Logic ---
+            if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
+            {
+                cursorLocked = !cursorLocked;
+                SetCursorState(cursorLocked);
+            }
+        }
 #endif
-
 
 		public void MoveInput(Vector2 newMoveDirection)
 		{
@@ -76,6 +85,8 @@ namespace StarterAssets
 		private void SetCursorState(bool newState)
 		{
 			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
+            // Also make the cursor visible when unlocked
+            Cursor.visible = !newState; 
 		}
 	}
 	

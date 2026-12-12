@@ -34,18 +34,12 @@ public class GhostAI : MonoBehaviour
         float distance = Vector3.Distance(player.position, transform.position);
         bool veOJogador = distance < chaseRange && TemLinhaDeVisao();
 
-        // LOG: só quando o estado muda (evita spam na consola)
-        if (veOJogador && !estavaAVer)
-            Debug.Log("GhostAI: detetei o jogador!", this);
-        else if (!veOJogador && estavaAVer)
-            Debug.Log("GhostAI: perdi o jogador.", this);
-
         estavaAVer = veOJogador;
 
         if (veOJogador)
         {
             // Persegue o jogador
-            agent.speed = 8.5f;
+            agent.speed = 7.5f;
             agent.SetDestination(player.position);
         }
         else
@@ -65,14 +59,10 @@ public class GhostAI : MonoBehaviour
         {
             if (!hit.collider.CompareTag("Player"))
             {
-                // Linha vermelha até ao ponto de impacto (bloqueado)
-                Debug.DrawLine(origem, hit.point, Color.red);
                 return false;
             }
         }
 
-        // Linha verde até ao jogador (visão limpa)
-        Debug.DrawLine(origem, alvo, Color.green);
         return true;
     }
 
@@ -80,15 +70,8 @@ public class GhostAI : MonoBehaviour
     {
         agent.speed = 4.5f;
 
-        // Se o agente ainda não chegou ao destino atual, não faz nada
+        // Se o agente ainda não chegou ao destino atual, não randomiza ainda
         if (agent.pathPending || agent.remainingDistance >= 0.5f) return;
-
-        // Só existe 1 waypoint — vai sempre para ele
-        if (waypoints.Length == 1)
-        {
-            agent.SetDestination(waypoints[0].position);
-            return;
-        }
 
         // Escolhe um waypoint aleatório diferente do atual
         int novoPonto;

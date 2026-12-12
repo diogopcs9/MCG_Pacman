@@ -7,8 +7,6 @@ public class FadeManager : MonoBehaviour
 {
     // Campo para ligarmos o Animator da Imagem
     [SerializeField] Animator fadeAnimator;
-
-    [SerializeField] TextMeshProUGUI FadeText;
     [SerializeField] GameManager game;
     [SerializeField] LivesManager lives;
     [SerializeField] GameObject player;
@@ -17,7 +15,7 @@ public class FadeManager : MonoBehaviour
     [SerializeField] GameObject fantasma_white;
     [SerializeField] GameObject fantasma_green;
 
-    // Metodo que envia o comando "Trigger" ao Animator
+   
 
     private bool isFading = false; 
     public void StartFadeOut()
@@ -27,17 +25,12 @@ public class FadeManager : MonoBehaviour
             // Ativa o Trigger "StartFade" no Animator
             isFading = true;
             fadeAnimator.SetTrigger("StartFade");
-            FadeText.enabled = true;
-            FadeText.text = "PERDESTE";
             StartCoroutine(CoroutineFade());
         }
     }
     IEnumerator CoroutineFade()
     {
-        // 4. Usamos um loop infinito para que a
-        // coroutine continue a executar para sempre.
-
-        // 5. A acao que queremos executar
+     
         Debug.Log("A Coroutine executou!");
  
         yield return new WaitForSeconds(3.0f);
@@ -77,9 +70,8 @@ public class FadeManager : MonoBehaviour
     {
         if (fadeAnimator != null)
         {
-            // Ativa o Trigger "StartFade" no Animator
+            // Cancela animação
             fadeAnimator.Play("Base Layer.Idle", 0, 0f);
-            FadeText.enabled = false;
         }
     }
 
