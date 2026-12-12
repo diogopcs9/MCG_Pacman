@@ -5,6 +5,7 @@ public class KeysManager : MonoBehaviour
 {
    // 2. Criar um campo para ligar o nosso texto
     [SerializeField] TextMeshProUGUI Keys_Text;
+    [SerializeField] WinManager win;
     // 3. Variavel privada para guardar a pontuacao
     private int keys = 0;
     // Start e chamado antes do primeiro frame
@@ -21,8 +22,11 @@ public void UpdateKeysText()
         {
             keys++;
             Keys_Text.text = "Keys: " + keys;
-        
-
+            if (keys >= 4)
+            {
+                Debug.Log("Porta aberta", this);
+                win.Door();
+            }
         }
 }
 }
